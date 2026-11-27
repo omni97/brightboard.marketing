@@ -56,6 +56,23 @@ const translations = {
         form_comment: 'Commentaar',
         form_toelichting: 'Toelichting',
         form_submit: 'Verzenden',
+        fs_prev: 'Vorige',
+        fs_next: 'Volgende',
+        fs_skip: 'Overslaan',
+        fs_step: 'Stap {n} van {total}',
+        fs_required: 'Dit veld is verplicht.',
+        fs_optional: 'Optioneel',
+        fs_q_name: 'Wat is je naam?',
+        fs_q_club: 'In welke club ben je geïnteresseerd?',
+        fs_h_club: 'Tik op de logo\'s van de clubs waar je interesse in hebt. Je kunt er meerdere kiezen.',
+        fs_q_contact: 'Hoe kunnen we je bereiken?',
+        fs_h_contact: 'Met je e-mailadres en telefoonnummer bezorgen we je een voorstel en bespreken we de mogelijkheden.',
+        fs_q_company: 'Voor welk bedrijf wil je adverteren?',
+        fs_h_company: 'Zo weten we welk merk op de LED-boarding komt.',
+        fs_q_region: 'In welke regio ben je actief?',
+        fs_h_region: 'Zo bekijken we samen welke clubs en wedstrijden het best aansluiten bij jouw regio.',
+        fs_q_message: 'Wil je nog iets kwijt?',
+        fs_h_message: 'Vertel ons over je plannen, doelgroep of timing. Niets toe te voegen? Dan kun je deze stap overslaan.',
         footer_copyright: '© 2026 BrightBoard Marketing. Alle rechten voorbehouden.',
         modal_title: 'Gratis brochure',
         modal_subtitle: 'VBR tijdens de Nations League',
@@ -218,6 +235,23 @@ const translations = {
         form_comment: 'Commentaire',
         form_toelichting: 'Détails supplémentaires',
         form_submit: 'Envoyer',
+        fs_prev: 'Précédent',
+        fs_next: 'Suivant',
+        fs_skip: 'Passer',
+        fs_step: 'Étape {n} sur {total}',
+        fs_required: 'Ce champ est obligatoire.',
+        fs_optional: 'Facultatif',
+        fs_q_name: 'Comment vous appelez-vous ?',
+        fs_q_club: 'Quel club vous intéresse ?',
+        fs_h_club: 'Cliquez sur les logos des clubs qui vous intéressent. Vous pouvez en choisir plusieurs.',
+        fs_q_contact: 'Comment pouvons-nous vous joindre ?',
+        fs_h_contact: 'Avec votre adresse e-mail et votre numéro de téléphone, nous vous envoyons une proposition et discutons des possibilités.',
+        fs_q_company: 'Pour quelle entreprise souhaitez-vous faire de la publicité ?',
+        fs_h_company: 'Ainsi, nous savons quelle marque apparaîtra sur les panneaux LED.',
+        fs_q_region: 'Dans quelle région êtes-vous actif ?',
+        fs_h_region: 'Nous examinons ensemble quels clubs et quels matchs correspondent le mieux à votre région.',
+        fs_q_message: 'Autre chose à nous dire ?',
+        fs_h_message: 'Parlez-nous de vos projets, de votre public cible ou de votre calendrier. Rien à ajouter ? Vous pouvez passer cette étape.',
         footer_copyright: '© 2026 BrightBoard Marketing. Tous droits réservés.',
         modal_title: 'Brochure gratuite',
         modal_subtitle: 'Le VBR pendant la Ligue des Nations',
@@ -380,6 +414,23 @@ const translations = {
         form_comment: 'Comment',
         form_toelichting: 'Additional information',
         form_submit: 'Submit',
+        fs_prev: 'Previous',
+        fs_next: 'Next',
+        fs_skip: 'Skip',
+        fs_step: 'Step {n} of {total}',
+        fs_required: 'This field is required.',
+        fs_optional: 'Optional',
+        fs_q_name: 'What is your name?',
+        fs_q_club: 'Which club are you interested in?',
+        fs_h_club: 'Tap the logos of the clubs you are interested in. You can choose more than one.',
+        fs_q_contact: 'How can we reach you?',
+        fs_h_contact: 'With your email address and phone number we send you a proposal and discuss the options.',
+        fs_q_company: 'Which company do you want to advertise for?',
+        fs_h_company: 'This way we know which brand goes on the LED boarding.',
+        fs_q_region: 'Which region are you active in?',
+        fs_h_region: 'Together we look at which clubs and matches fit your region best.',
+        fs_q_message: 'Anything else you would like to tell us?',
+        fs_h_message: 'Tell us about your plans, target audience or timing. Nothing to add? You can skip this step.',
         footer_copyright: '© 2026 BrightBoard Marketing. All rights reserved.',
         modal_title: 'Free brochure',
         modal_subtitle: 'VBR during the Nations League',
@@ -1354,6 +1405,115 @@ function initMockup() {
     });
 }
 
+// STEP FORM (Pro League): one question per card, validated per step.
+// Must be initialised before the submit handler that posts to Zapier,
+// so it can stop an invalid submit first (stopImmediatePropagation).
+function initStepForm() {
+    const form = document.getElementById('proLeagueForm');
+    if (!form || !form.classList.contains('step-form')) return;
+
+    const lang = translations[document.documentElement.lang] ? document.documentElement.lang : 'nl';
+    const t = key => translations[lang][key];
+    const steps = [...form.querySelectorAll('.step-card')];
+    const prevBtn = form.querySelector('.step-prev');
+    const nextBtn = form.querySelector('.step-next');
+    const submitBtn = form.querySelector('.step-submit');
+    const stepText = document.getElementById('stepText');
+    const stepBar = document.getElementById('stepBar');
+    const fieldsOf = step => [...step.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select, textarea')];
+    let current = 0;
+
+    function isEmpty(step) {
+        return fieldsOf(step).every(f => !f.value.trim());
+    }
+
+    function updateNextLabel() {
+        const step = steps[current];
+        nextBtn.textContent = step.hasAttribute('data-optional') && isEmpty(step) ? t('fs_skip') : t('fs_next');
+    }
+
+    function show(index, direction, focusField) {
+        current = index;
+        steps.forEach((step, i) => {
+            step.hidden = i !== index;
+            step.classList.remove('enter-forward', 'enter-back');
+        });
+        const step = steps[index];
+        if (direction) {
+            void step.offsetWidth; // restart the animation
+            step.classList.add(direction === 'back' ? 'enter-back' : 'enter-forward');
+        }
+        const last = index === steps.length - 1;
+        prevBtn.hidden = index === 0;
+        nextBtn.hidden = last;
+        submitBtn.hidden = !last;
+        stepText.textContent = t('fs_step').replace('{n}', index + 1).replace('{total}', steps.length);
+        stepBar.style.width = ((index + 1) / steps.length * 100) + '%';
+        updateNextLabel();
+        if (focusField) {
+            const field = fieldsOf(step)[0];
+            if (field) field.focus({ preventScroll: true });
+            const top = form.getBoundingClientRect().top;
+            if (top < 0 || top > window.innerHeight * 0.5) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+    }
+
+    function validate(step) {
+        const error = step.querySelector('.step-error');
+        error.textContent = '';
+        fieldsOf(step).forEach(f => f.classList.remove('invalid'));
+        for (const field of fieldsOf(step)) {
+            const missing = field.required && !field.value.trim();
+            if (missing || !field.checkValidity()) {
+                error.textContent = missing ? t('fs_required') : (field.title || field.validationMessage);
+                field.classList.add('invalid');
+                field.focus({ preventScroll: true });
+                return false;
+            }
+        }
+        if (step.querySelector('[data-club-group]') && !step.querySelector('input[name="club"]:checked')) {
+            error.textContent = t('form_club_error');
+            return false;
+        }
+        return true;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (validate(steps[current])) show(current + 1, 'forward', true);
+    });
+    prevBtn.addEventListener('click', () => show(current - 1, 'back', true));
+
+    // Enter moves on to the next card instead of submitting half a form.
+    form.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+        e.preventDefault();
+        if (current < steps.length - 1) nextBtn.click();
+        else submitBtn.click();
+    });
+
+    form.addEventListener('input', e => {
+        const step = e.target.closest('.step-card');
+        if (!step) return;
+        step.querySelector('.step-error').textContent = '';
+        e.target.classList.remove('invalid');
+        updateNextLabel();
+    });
+
+    form.addEventListener('submit', e => {
+        for (let i = 0; i < steps.length; i++) {
+            if (!validate(steps[i])) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (i !== current) show(i, 'back', true);
+                return;
+            }
+        }
+        submitBtn.disabled = true; // avoid sending the same lead twice
+    });
+
+    show(0, null, false);
+}
+
 // FORM HANDLING
 document.addEventListener('DOMContentLoaded', function() {
     // Each language has its own URL (/, /fr/, /en/); the page's lang attribute says which one this is.
@@ -1366,6 +1526,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initRiPopup();
     initBrochureModalTimer();
     initMockup();
+    initStepForm();
 
     const proLeagueForm = document.getElementById('proLeagueForm');
     const redDevilsForm = document.getElementById('redDevilsForm');

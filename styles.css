@@ -1927,3 +1927,296 @@ footer::before {
         padding: 8px 12px;
     }
 }
+
+/* STEP FORM (Pro League): one question per card */
+#page-pro-league .form-container {
+    max-width: 560px;
+}
+
+.step-form {
+    display: block;
+}
+
+.step-progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    color: var(--light-white);
+    font-size: 13px;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.step-progress-text {
+    white-space: nowrap;
+}
+
+.step-progress-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+}
+
+.step-progress-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary-orange);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.step-card {
+    background: rgba(10, 10, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 28px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.step-card[hidden] {
+    display: none;
+}
+
+.step-card.enter-forward {
+    animation: stepInRight 0.35s ease both;
+}
+
+.step-card.enter-back {
+    animation: stepInLeft 0.35s ease both;
+}
+
+@keyframes stepInRight {
+    from { opacity: 0; transform: translateX(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes stepInLeft {
+    from { opacity: 0; transform: translateX(-28px); }
+    to { opacity: 1; transform: none; }
+}
+
+.step-title {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    color: var(--light-white);
+}
+
+.step-hint {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.step-title + .step-fields,
+.step-title + .club-picker {
+    margin-top: 18px;
+}
+
+.step-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+    padding: 3px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.step-fields {
+    display: grid;
+    gap: 16px;
+}
+
+.step-fields.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+.step-fields input,
+.step-fields select,
+.step-fields textarea {
+    width: 100%;
+    font-size: 16px;
+    background: var(--light-white);
+}
+
+.step-fields input.invalid,
+.step-fields select.invalid,
+.step-fields textarea.invalid {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.25);
+}
+
+.step-error {
+    margin: 12px 0 0;
+    min-height: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ff8a8a;
+    text-align: left;
+}
+
+.step-error:empty {
+    display: none;
+}
+
+/* Club logos as selectable cards */
+.club-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.club-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    margin: 0;
+    padding: 14px;
+    background: var(--light-white);
+    border: 3px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.club-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.club-card input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.club-card img {
+    max-width: 100%;
+    max-height: 88px;
+    object-fit: contain;
+}
+
+.club-card-check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-orange);
+    color: var(--light-white);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    transform: scale(0);
+    transition: transform 0.2s;
+}
+
+.club-card:has(input:checked) {
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.35);
+}
+
+.club-card:has(input:checked) .club-card-check {
+    transform: scale(1);
+}
+
+.club-card:has(input:focus-visible) {
+    outline: 3px solid var(--light-white);
+    outline-offset: 2px;
+}
+
+/* Navigation */
+.step-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.step-nav .btn {
+    margin-top: 0;
+    padding: 15px 36px;
+}
+
+.step-prev {
+    margin-top: 0 !important;
+    margin-right: auto;
+    padding: 12px 4px;
+    background: none;
+    border: none;
+    color: var(--light-white);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+}
+
+.step-prev:hover {
+    text-decoration: underline;
+}
+
+.step-prev[hidden],
+.step-next[hidden],
+.step-submit[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .step-card {
+        padding: 22px 18px;
+    }
+
+    .step-title {
+        font-size: 21px;
+    }
+
+    .step-fields.two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .club-picker {
+        gap: 8px;
+    }
+
+    .club-card {
+        min-height: 96px;
+        padding: 10px;
+    }
+
+    .club-card img {
+        max-height: 68px;
+    }
+
+    .step-nav .btn {
+        padding: 15px 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .step-card.enter-forward,
+    .step-card.enter-back {
+        animation: none;
+    }
+    .step-progress-bar span,
+    .club-card,
+    .club-card-check {
+        transition: none;
+    }
+}

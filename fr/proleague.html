@@ -253,55 +253,119 @@
             <div class="container">
                 <h2 data-i18n="pl_h2_contact">Contactez-nous</h2>
                 <div class="form-container">
-                    <form id="proLeagueForm">
+                    <form id="proLeagueForm" class="step-form" novalidate>
                         <input type="hidden" name="utm_source" class="utm-field">
                         <input type="hidden" name="utm_medium" class="utm-field">
                         <input type="hidden" name="utm_campaign" class="utm-field">
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_firstname">Prénom</label>
-                            <input type="text" name="firstname" required>
+
+                        <div class="step-progress" aria-live="polite">
+                            <span class="step-progress-text" id="stepText"></span>
+                            <div class="step-progress-bar"><span id="stepBar"></span></div>
                         </div>
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_lastname">Nom</label>
-                            <input type="text" name="lastname" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_email">Adresse e-mail</label>
-                            <input type="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_phone">Téléphone</label>
-                            <input type="tel" name="phone" pattern="^(\+32|0)[0-9]{8,9}$" required title="Saisissez un numéro de téléphone belge valide (p. ex. 0478922152 ou +32478922152)" data-i18n-title="form_phone_title">
-                        </div>
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_company">Nom de l'entreprise</label>
-                            <input type="text" name="company" required>
-                        </div>
-                        <div class="form-group">
-                            <label data-i18n="form_region">Région</label>
-                            <select name="region">
-                                <option value="" data-i18n="form_region_placeholder">Sélectionnez une région</option>
-                                <option value="vlaams-brabant" data-i18n="region_vlbrabant">Brabant flamand</option>
-                                <option value="limburg" data-i18n="region_limburg">Limbourg</option>
-                                <option value="antwerpen" data-i18n="region_antwerpen">Anvers</option>
-                                <option value="oost-vlaanderen" data-i18n="region_oostvl">Flandre-Orientale</option>
-                                <option value="west-vlaanderen" data-i18n="region_westvl">Flandre-Occidentale</option>
-                                <option value="brussel" data-i18n="region_brussel">Bruxelles</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_club">Dans quel(s) club(s) souhaitez-vous faire de la publicité ?</label>
-                            <div class="checkbox-group" data-required-group>
-                                <label class="checkbox-option"><input type="checkbox" name="club" value="KRC Genk"> KRC Genk</label>
-                                <label class="checkbox-option"><input type="checkbox" name="club" value="KVC Westerlo"> KVC Westerlo</label>
-                                <label class="checkbox-option"><input type="checkbox" name="club" value="Lommel SK"> Lommel SK</label>
+
+                        <div class="step-card" data-step>
+                            <h3 class="step-title" data-i18n="fs_q_name">Comment vous appelez-vous ?</h3>
+                            <div class="step-fields two-col">
+                                <div class="form-group">
+                                    <label for="f-firstname" data-i18n="form_firstname">Prénom</label>
+                                    <input id="f-firstname" type="text" name="firstname" autocomplete="given-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="f-lastname" data-i18n="form_lastname">Nom</label>
+                                    <input id="f-lastname" type="text" name="lastname" autocomplete="family-name" required>
+                                </div>
                             </div>
+                            <p class="step-error" role="alert"></p>
                         </div>
-                        <div class="form-group">
-                            <label class="required" data-i18n="form_comment">Commentaire</label>
-                            <textarea name="message" required></textarea>
+
+                        <div class="step-card" data-step hidden>
+                            <h3 class="step-title" data-i18n="fs_q_club">Quel club vous intéresse ?</h3>
+                            <p class="step-hint" data-i18n="fs_h_club">Cliquez sur les logos des clubs qui vous intéressent. Vous pouvez en choisir plusieurs.</p>
+                            <div class="club-picker" data-club-group>
+                                <label class="club-card">
+                                    <input type="checkbox" name="club" value="KRC Genk">
+                                    <img decoding="async" src="/Pro League Logo's/krc-genk.webp" alt="KRC Genk">
+                                    <span class="club-card-check" aria-hidden="true">✓</span>
+                                </label>
+                                <label class="club-card">
+                                    <input type="checkbox" name="club" value="KVC Westerlo">
+                                    <img decoding="async" src="/Pro League Logo's/westerlo.363758cb.png" alt="KVC Westerlo">
+                                    <span class="club-card-check" aria-hidden="true">✓</span>
+                                </label>
+                                <label class="club-card">
+                                    <input type="checkbox" name="club" value="Lommel SK">
+                                    <img decoding="async" src="/Pro League Logo's/SK Lommel.png" alt="Lommel SK">
+                                    <span class="club-card-check" aria-hidden="true">✓</span>
+                                </label>
+                            </div>
+                            <p class="step-error" role="alert"></p>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="form_submit">Envoyer</button>
+
+                        <div class="step-card" data-step hidden>
+                            <h3 class="step-title" data-i18n="fs_q_contact">Comment pouvons-nous vous joindre ?</h3>
+                            <p class="step-hint" data-i18n="fs_h_contact">Avec votre adresse e-mail et votre numéro de téléphone, nous vous envoyons une proposition et discutons des possibilités.</p>
+                            <div class="step-fields">
+                                <div class="form-group">
+                                    <label for="f-email" data-i18n="form_email">Adresse e-mail</label>
+                                    <input id="f-email" type="email" name="email" autocomplete="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="f-phone" data-i18n="form_phone">Téléphone</label>
+                                    <input id="f-phone" type="tel" name="phone" autocomplete="tel" pattern="^(\+32|0)[0-9]{8,9}$" required title="Saisissez un numéro de téléphone belge valide (p. ex. 0478922152 ou +32478922152)" data-i18n-title="form_phone_title">
+                                </div>
+                            </div>
+                            <p class="step-error" role="alert"></p>
+                        </div>
+
+                        <div class="step-card" data-step hidden>
+                            <h3 class="step-title" data-i18n="fs_q_company">Pour quelle entreprise souhaitez-vous faire de la publicité ?</h3>
+                            <p class="step-hint" data-i18n="fs_h_company">Ainsi, nous savons quelle marque apparaîtra sur les panneaux LED.</p>
+                            <div class="step-fields">
+                                <div class="form-group">
+                                    <label for="f-company" data-i18n="form_company">Nom de l'entreprise</label>
+                                    <input id="f-company" type="text" name="company" autocomplete="organization" required>
+                                </div>
+                            </div>
+                            <p class="step-error" role="alert"></p>
+                        </div>
+
+                        <div class="step-card" data-step data-optional hidden>
+                            <h3 class="step-title"><span data-i18n="fs_q_region">Dans quelle région êtes-vous actif ?</span> <span class="step-badge" data-i18n="fs_optional">Facultatif</span></h3>
+                            <p class="step-hint" data-i18n="fs_h_region">Nous examinons ensemble quels clubs et quels matchs correspondent le mieux à votre région.</p>
+                            <div class="step-fields">
+                                <div class="form-group">
+                                    <label for="f-region" data-i18n="form_region">Région</label>
+                                    <select id="f-region" name="region">
+                                        <option value="" data-i18n="form_region_placeholder">Sélectionnez une région</option>
+                                        <option value="vlaams-brabant" data-i18n="region_vlbrabant">Brabant flamand</option>
+                                        <option value="limburg" data-i18n="region_limburg">Limbourg</option>
+                                        <option value="antwerpen" data-i18n="region_antwerpen">Anvers</option>
+                                        <option value="oost-vlaanderen" data-i18n="region_oostvl">Flandre-Orientale</option>
+                                        <option value="west-vlaanderen" data-i18n="region_westvl">Flandre-Occidentale</option>
+                                        <option value="brussel" data-i18n="region_brussel">Bruxelles</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="step-error" role="alert"></p>
+                        </div>
+
+                        <div class="step-card" data-step data-optional hidden>
+                            <h3 class="step-title"><span data-i18n="fs_q_message">Autre chose à nous dire ?</span> <span class="step-badge" data-i18n="fs_optional">Facultatif</span></h3>
+                            <p class="step-hint" data-i18n="fs_h_message">Parlez-nous de vos projets, de votre public cible ou de votre calendrier. Rien à ajouter ? Vous pouvez passer cette étape.</p>
+                            <div class="step-fields">
+                                <div class="form-group">
+                                    <label for="f-message" data-i18n="form_toelichting">Détails supplémentaires</label>
+                                    <textarea id="f-message" name="message" data-i18n-placeholder="form_toelichting_placeholder" placeholder="Dites-nous en plus sur votre intérêt..."></textarea>
+                                </div>
+                            </div>
+                            <p class="step-error" role="alert"></p>
+                        </div>
+
+                        <div class="step-nav">
+                            <button type="button" class="step-prev" data-i18n="fs_prev" hidden>Précédent</button>
+                            <button type="button" class="btn btn-primary step-next" data-i18n="fs_next">Suivant</button>
+                            <button type="submit" class="btn btn-primary step-submit" data-i18n="form_submit" hidden>Envoyer</button>
+                        </div>
                     </form>
                 </div>
             </div>

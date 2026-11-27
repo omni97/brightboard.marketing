@@ -2460,3 +2460,120 @@ footer::before {
         transform: none;
     }
 }
+
+/* REACH SECTION (Pro League): stat cards + feature cards */
+.stat-cards,
+.feature-cards {
+    display: grid;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 36px auto 0;
+    text-align: left;
+}
+
+.stat-cards {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.feature-cards {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 28px;
+}
+
+.stat-card,
+.feature-card {
+    background: rgba(10, 10, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.stat-card {
+    padding: 26px 24px;
+    border-top: 3px solid var(--primary-orange);
+}
+
+.stat-num {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--primary-orange);
+    text-shadow: none;
+}
+
+#page-pro-league .stat-card p,
+#page-pro-league .feature-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+    text-shadow: none;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#page-pro-league .stat-source {
+    max-width: 1000px;
+    margin: 12px auto 0;
+    font-size: 12px;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.feature-card {
+    padding: 22px 20px;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: rgba(255, 140, 0, 0.18);
+    color: var(--primary-orange);
+}
+
+.feature-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+#page-pro-league .feature-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    text-align: left;
+    text-shadow: none;
+    color: var(--light-white);
+}
+
+#page-pro-league .reach-more {
+    margin-top: 28px;
+    text-align: center;
+}
+
+@media (max-width: 960px) {
+    .feature-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .stat-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-num {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .feature-cards {
+        grid-template-columns: 1fr;
+    }
+}

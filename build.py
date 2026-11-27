@@ -259,6 +259,8 @@ SEO_RE = re.compile(
 SWITCHER_RE = re.compile(r'<div class="lang-options" id="langOptions">.*?</div>', re.S)
 HASH_REDIRECT_RE = re.compile(r"\s*<script>\s*// Pro League and Red Devils used to live.*?</script>", re.S)
 BLOG_NAV_RE = re.compile(r'\n\s*<a href="/waarom-adverteren-in-voetbal"[^>]*>.*?</a>')
+# Blocks that only make sense in Dutch (they link to the Dutch-only blog article).
+NL_ONLY_RE = re.compile(r'\n[ \t]*<p[^>]*\bdata-nl-only\b[^>]*>.*?</p>', re.S)
 # Relative asset/page references; made root-absolute so pages in /fr/ and /en/ resolve them.
 RELATIVE_RE = re.compile(r'\b(src|href|poster)="(?!https?:|/|#|mailto:|tel:|data:|javascript:)([^"]+)"')
 
@@ -294,6 +296,7 @@ def build_page(page_key, lang, strings):
         text = HASH_REDIRECT_RE.sub("", text)
         # The blog article only exists in Dutch: no menu link to it on FR/EN pages.
         text = BLOG_NAV_RE.sub("", text)
+        text = NL_ONLY_RE.sub("", text)
 
     return bake(text, strings)
 

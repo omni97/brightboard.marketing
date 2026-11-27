@@ -18,6 +18,15 @@
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-W5CGBWRT');
     };
+    // Contentsquare: only after statistics consent (see applyConsent in script.js)
+    window.bbLoadCS = function () {
+        if (window.bbCSLoaded) return;
+        window.bbCSLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://t.contentsquare.net/uxa/404df67950503.js';
+        document.head.appendChild(s);
+    };
     (function () {
         var c = null;
         try { c = JSON.parse(localStorage.getItem('bb-consent')); } catch (e) {}
@@ -29,6 +38,7 @@
             ad_personalization: c.marketing ? 'granted' : 'denied'
         });
         if (c.statistics || c.marketing) window.bbLoadGTM();
+        if (c.statistics) window.bbLoadCS();
     })();
     // Without marketing consent the Meta pixel must not load, even if a GTM tag
     // tries to: its base code stops when window.fbq already exists.

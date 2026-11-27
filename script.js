@@ -979,7 +979,7 @@ function applyConsent(choice) {
     if (withdrawn) {
         // Remove the analytics/ad cookies already set and reload, so the tags stop.
         document.cookie.split(';').map(c => c.split('=')[0].trim())
-            .filter(name => /^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(name))
+            .filter(name => /^(_ga|_gid|_gat|_gcl|_fbp|_fbc|_cs_)/.test(name))
             .forEach(name => {
                 const host = location.hostname.replace(/^www\./, '');
                 ['', '; domain=' + host, '; domain=.' + host].forEach(domain => {
@@ -995,6 +995,7 @@ function applyConsent(choice) {
         return;
     }
     if (consent.statistics || consent.marketing) window.bbLoadGTM();
+    if (consent.statistics) window.bbLoadCS();
 }
 
 function initCookieBanner() {

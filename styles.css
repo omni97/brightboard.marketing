@@ -2583,3 +2583,69 @@ footer::before {
     margin-bottom: 22px;
     line-height: 1.25;
 }
+
+/* PRO LEAGUE EYECATCHER PHOTO */
+.eyecatcher-section {
+    padding: 10px 20px 30px;
+}
+
+.eyecatcher {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.eyecatcher img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    object-position: center 48%;
+}
+
+@media (max-width: 600px) {
+    .eyecatcher img {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Eyecatcher motion: slow Ken Burns zoom + light sweep (off for reduced motion) */
+.eyecatcher {
+    position: relative;
+}
+
+.eyecatcher img {
+    transform-origin: 40% 45%;
+    animation: eyecatcher-zoom 20s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.eyecatcher::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.16) 50%, transparent 62%);
+    transform: translateX(-120%);
+    animation: eyecatcher-sweep 8s ease-in-out infinite;
+}
+
+@keyframes eyecatcher-zoom {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to   { transform: scale(1.12) translate3d(-2%, -1.5%, 0); }
+}
+
+@keyframes eyecatcher-sweep {
+    0%, 55% { transform: translateX(-120%); }
+    100%    { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eyecatcher img,
+    .eyecatcher::after {
+        animation: none;
+    }
+}

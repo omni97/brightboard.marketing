@@ -2220,3 +2220,243 @@ footer::before {
         transition: none;
     }
 }
+
+/* CLUB TILES (Pro League): photo card per club */
+.club-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.club-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: rgba(10, 10, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.club-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 140, 0, 0.6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.club-tile-cover {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.club-tile-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.club-tile:hover .club-tile-cover img {
+    transform: scale(1.05);
+}
+
+.club-tile-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.55), transparent 45%);
+    pointer-events: none;
+}
+
+.club-tile-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    padding: 0 20px 20px;
+}
+
+.club-tile-logo {
+    width: 72px;
+    height: 72px;
+    margin-top: -36px;
+    padding: 10px;
+    object-fit: contain;
+    background: var(--light-white);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 1;
+}
+
+#page-pro-league .club-tile-body h3 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--light-white);
+    text-align: left;
+}
+
+.club-tile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+}
+
+.club-tile-actions .btn {
+    padding: 13px 22px;
+    font-size: 14px;
+}
+
+.club-tile-photos {
+    padding: 8px 2px;
+    background: none;
+    border: none;
+    color: var(--light-white);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+}
+
+.club-tile-photos:hover {
+    text-decoration-color: var(--primary-orange);
+}
+
+.club-tile button:focus-visible,
+.lightbox button:focus-visible {
+    outline: 3px solid var(--primary-orange);
+    outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+    .club-tiles {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Lightbox for the club photos */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 64px;
+    background: rgba(0, 0, 0, 0.96);
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lb-figure {
+    margin: 0;
+    width: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 150px);
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.lb-caption {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.lb-close,
+.lb-nav {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    border-radius: 50%;
+    color: var(--light-white);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+    background: var(--primary-orange);
+}
+
+.lb-close {
+    top: 14px;
+    right: 14px;
+}
+
+.lb-nav {
+    top: 50%;
+    margin-top: -22px;
+}
+
+.lb-prev {
+    left: 12px;
+}
+
+.lb-next {
+    right: 12px;
+}
+
+.lb-nav[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .lightbox {
+        padding: 56px 8px 16px;
+    }
+
+    .lb-nav {
+        top: auto;
+        bottom: 12px;
+        margin-top: 0;
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .club-tile,
+    .club-tile-cover img {
+        transition: none;
+    }
+    .club-tile:hover,
+    .club-tile:hover .club-tile-cover img {
+        transform: none;
+    }
+}

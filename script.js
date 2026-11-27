@@ -56,6 +56,11 @@ const translations = {
         form_comment: 'Commentaar',
         form_toelichting: 'Toelichting',
         form_submit: 'Verzenden',
+        clubs_view_photos: "Bekijk foto's",
+        clubs_request: 'Vraag een voorstel',
+        lb_close: 'Sluiten',
+        lb_prev: 'Vorige foto',
+        lb_next: 'Volgende foto',
         fs_prev: 'Vorige',
         fs_next: 'Volgende',
         fs_skip: 'Overslaan',
@@ -235,6 +240,11 @@ const translations = {
         form_comment: 'Commentaire',
         form_toelichting: 'Détails supplémentaires',
         form_submit: 'Envoyer',
+        clubs_view_photos: 'Voir les photos',
+        clubs_request: 'Demander une proposition',
+        lb_close: 'Fermer',
+        lb_prev: 'Photo précédente',
+        lb_next: 'Photo suivante',
         fs_prev: 'Précédent',
         fs_next: 'Suivant',
         fs_skip: 'Passer',
@@ -414,6 +424,11 @@ const translations = {
         form_comment: 'Comment',
         form_toelichting: 'Additional information',
         form_submit: 'Submit',
+        clubs_view_photos: 'View photos',
+        clubs_request: 'Request a proposal',
+        lb_close: 'Close',
+        lb_prev: 'Previous photo',
+        lb_next: 'Next photo',
         fs_prev: 'Previous',
         fs_next: 'Next',
         fs_skip: 'Skip',
@@ -1405,6 +1420,111 @@ function initMockup() {
     });
 }
 
+// CLUB TILES (Pro League): photo card per club, photo gallery in a lightbox,
+// and a button that preselects the club in the contact form.
+function initClubTiles() {
+    const tiles = document.querySelectorAll('.club-tile');
+    if (!tiles.length) return;
+
+    const lang = translations[document.documentElement.lang] ? document.documentElement.lang : 'nl';
+    const t = key => translations[lang][key];
+    let box = null, img, caption, prevBtn, nextBtn, closeBtn;
+    let photos = [], index = 0, clubName = '', opener = null;
+
+    function render() {
+        img.src = photos[index];
+        img.alt = clubName + ' – ' + (index + 1) + ' / ' + photos.length;
+        caption.textContent = clubName + ' · ' + (index + 1) + ' / ' + photos.length;
+        prevBtn.hidden = nextBtn.hidden = photos.length < 2;
+        [index - 1, index + 1].forEach(i => {
+            if (photos[i]) new Image().src = photos[i];
+        });
+    }
+
+    function step(delta) {
+        index = (index + delta + photos.length) % photos.length;
+        render();
+    }
+
+    function close() {
+        box.hidden = true;
+        document.body.style.overflow = '';
+        if (opener) opener.focus();
+    }
+
+    function build() {
+        box = document.createElement('div');
+        box.className = 'lightbox';
+        box.hidden = true;
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML =
+            '<button type="button" class="lb-close" aria-label="' + t('lb_close') + '">&times;</button>' +
+            '<button type="button" class="lb-nav lb-prev" aria-label="' + t('lb_prev') + '">&#8249;</button>' +
+            '<figure class="lb-figure"><img class="lb-img" alt=""><figcaption class="lb-caption"></figcaption></figure>' +
+            '<button type="button" class="lb-nav lb-next" aria-label="' + t('lb_next') + '">&#8250;</button>';
+        document.body.appendChild(box);
+        img = box.querySelector('.lb-img');
+        caption = box.querySelector('.lb-caption');
+        prevBtn = box.querySelector('.lb-prev');
+        nextBtn = box.querySelector('.lb-next');
+        closeBtn = box.querySelector('.lb-close');
+
+        closeBtn.addEventListener('click', close);
+        prevBtn.addEventListener('click', () => step(-1));
+        nextBtn.addEventListener('click', () => step(1));
+        box.addEventListener('click', e => { if (e.target === box) close(); });
+        document.addEventListener('keydown', e => {
+            if (box.hidden) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft' && photos.length > 1) step(-1);
+            else if (e.key === 'ArrowRight' && photos.length > 1) step(1);
+            else if (e.key === 'Tab') {
+                // keep keyboard focus inside the dialog
+                const items = [...box.querySelectorAll('button')].filter(b => !b.hidden);
+                const first = items[0], last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        });
+        let startX = null;
+        box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener('touchend', e => {
+            if (startX === null || photos.length < 2) return;
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+            startX = null;
+        });
+    }
+
+    function open(tile, trigger) {
+        if (!box) build();
+        photos = tile.dataset.photos.split(',').map(s => s.trim()).filter(Boolean);
+        clubName = tile.dataset.club;
+        index = 0;
+        opener = trigger;
+        render();
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+
+    tiles.forEach(tile => {
+        const photosBtn = tile.querySelector('.club-tile-photos');
+        photosBtn.addEventListener('click', () => open(tile, photosBtn));
+        // The photo itself is a mouse/touch shortcut; the button is the accessible way in.
+        tile.querySelector('.club-tile-cover').addEventListener('click', () => open(tile, photosBtn));
+
+        tile.querySelector('[data-club-cta]').addEventListener('click', () => {
+            const form = document.getElementById('proLeagueForm');
+            const checkbox = form && form.querySelector('input[name="club"][value="' + tile.dataset.club + '"]');
+            if (checkbox) checkbox.checked = true;
+            const target = document.getElementById('form');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+}
+
 // STEP FORM (Pro League): one question per card, validated per step.
 // Must be initialised before the submit handler that posts to Zapier,
 // so it can stop an invalid submit first (stopImmediatePropagation).
@@ -1527,6 +1647,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initBrochureModalTimer();
     initMockup();
     initStepForm();
+    initClubTiles();
 
     const proLeagueForm = document.getElementById('proLeagueForm');
     const redDevilsForm = document.getElementById('redDevilsForm');

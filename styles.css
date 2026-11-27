@@ -2577,3 +2577,9 @@ footer::before {
         grid-template-columns: 1fr;
     }
 }
+
+/* Longer form heading can wrap on phones: give it room above the progress bar */
+#page-pro-league .form-section h2 {
+    margin-bottom: 22px;
+    line-height: 1.25;
+}

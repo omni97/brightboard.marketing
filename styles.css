@@ -17,14 +17,21 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Let the document itself scroll (no height: 100% + overflow on body): otherwise body becomes
+   its own scroll container and heatmap/replay tools (Contentsquare/Hotjar) only capture one screen. */
 html, body {
     max-width: 100%;
-    overflow-x: hidden;
-    height: 100%;
 }
 
 html {
-    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: clip;
+}
+
+html {
     /* Dark base so iPhone Safari tints its top/bottom bars dark instead of white */
     background-color: #0a0a0a;
 }

@@ -49,21 +49,11 @@ body {
 
 /* iOS ignores background-attachment: fixed, so on mobile the stadium photo lives in a
    fixed layer that fills the whole screen (incl. behind Safari's bars) on every page. */
+/* EXPERIMENT (heatmap screenshot): no fixed layer on mobile; the photo is a normal body
+   background. Revert this commit to restore the fixed layer. */
 @media (max-width: 768px) {
     body {
-        background: transparent;
-    }
-
-    body::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 100lvh;
-        z-index: -1;
-        pointer-events: none;
-        background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.3)), url('Rode-Duivels-3-scaled-Bewerkt-Bewerkt.jpg') center center / cover no-repeat;
+        background-attachment: scroll;
     }
 }
 

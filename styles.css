@@ -274,6 +274,14 @@ nav a.active {
     flex: 1;
 }
 
+/* EXPERIMENT (heatmap screenshot): fixed hero height on mobile instead of viewport units.
+   Revert this commit to restore calc(100vh - 85px). */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 700px;
+    }
+}
+
 .hero-logo {
     display: inline-block;
     margin-bottom: 30px;

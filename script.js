@@ -184,8 +184,8 @@ const translations = {
         mock_caption_live: "Live voorbeeld met watermerk. Download je mockup in hoge resolutie, zonder watermerk.",
         mock_watermark: "VOORBEELD",
         mock_preparing: "Even geduld, je mockup wordt gemaakt…",
-        cookie_title: "Cookies op deze website",
-        cookie_text: "We gebruiken cookies om te meten hoe de website gebruikt wordt (statistieken) en om onze advertenties te meten en te verbeteren (marketing). Die plaatsen we alleen met jouw toestemming. Noodzakelijke opslag, zoals je taalkeuze, gebruiken we altijd.",
+        cookie_title: "Help ons de website en onze advertenties te verbeteren",
+        cookie_text: "Met statistieken zien we welke pagina's nuttig zijn, zodat we de website kunnen verbeteren. Met marketingcookies meten we of onze advertenties de juiste mensen bereiken. Dat doen we alleen met jouw toestemming, en je kan je keuze altijd aanpassen via 'Cookie-instellingen' onderaan de pagina. Noodzakelijke opslag, zoals je taalkeuze, gebruiken we altijd.",
         cookie_accept: "Alles accepteren",
         cookie_reject: "Alles weigeren",
         cookie_settings: "Instellingen",
@@ -194,9 +194,9 @@ const translations = {
         cookie_necessary_desc: "Nodig om de website te laten werken, zoals je taalkeuze en de formulieren.",
         cookie_always: "Altijd actief",
         cookie_statistics: "Statistieken",
-        cookie_statistics_desc: "Cijfers over hoe bezoekers de website gebruiken (Google Analytics).",
+        cookie_statistics_desc: "Helpt ons te zien welke pagina's bezoekers bekijken en waar ze vastlopen, zodat we de website kunnen verbeteren (Google Analytics en Contentsquare).",
         cookie_marketing: "Marketing",
-        cookie_marketing_desc: "Om onze advertenties te meten en af te stemmen, bijvoorbeeld via de Meta-pixel (Facebook en Instagram).",
+        cookie_marketing_desc: "Helpt ons te meten of onze advertenties op Facebook en Instagram de juiste mensen bereiken, en ze daarop af te stemmen (Meta-pixel).",
         cookie_settings_link: "Cookie-instellingen"
     },
     fr: {
@@ -383,8 +383,8 @@ const translations = {
         mock_caption_live: "Aperçu en direct avec filigrane. Téléchargez votre maquette en haute résolution, sans filigrane.",
         mock_watermark: "APERÇU",
         mock_preparing: "Un instant, votre maquette est en préparation…",
-        cookie_title: "Cookies sur ce site",
-        cookie_text: "Nous utilisons des cookies pour mesurer l'utilisation du site (statistiques) et pour mesurer et améliorer nos publicités (marketing). Nous ne les plaçons qu'avec votre consentement. Le stockage nécessaire, comme votre choix de langue, est toujours utilisé.",
+        cookie_title: "Aidez-nous à améliorer le site et nos publicités",
+        cookie_text: "Grâce aux statistiques, nous voyons quelles pages sont utiles et pouvons améliorer le site. Grâce aux cookies marketing, nous mesurons si nos publicités atteignent les bonnes personnes. Nous ne le faisons qu'avec votre consentement, et vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page. Le stockage nécessaire, comme votre choix de langue, est toujours utilisé.",
         cookie_accept: "Tout accepter",
         cookie_reject: "Tout refuser",
         cookie_settings: "Paramètres",
@@ -393,9 +393,9 @@ const translations = {
         cookie_necessary_desc: "Indispensables au fonctionnement du site, comme votre choix de langue et les formulaires.",
         cookie_always: "Toujours actifs",
         cookie_statistics: "Statistiques",
-        cookie_statistics_desc: "Des chiffres sur la façon dont les visiteurs utilisent le site (Google Analytics).",
+        cookie_statistics_desc: "Nous aide à voir quelles pages les visiteurs consultent et où ils rencontrent des difficultés, afin d'améliorer le site (Google Analytics et Contentsquare).",
         cookie_marketing: "Marketing",
-        cookie_marketing_desc: "Pour mesurer et adapter nos publicités, par exemple via le pixel Meta (Facebook et Instagram).",
+        cookie_marketing_desc: "Nous aide à mesurer si nos publicités sur Facebook et Instagram atteignent les bonnes personnes, et à les adapter en conséquence (pixel Meta).",
         cookie_settings_link: "Paramètres des cookies"
     },
     en: {
@@ -582,8 +582,8 @@ const translations = {
         mock_caption_live: "Live preview with watermark. Download your mock-up in high resolution, without watermark.",
         mock_watermark: "PREVIEW",
         mock_preparing: "One moment, your mock-up is being prepared…",
-        cookie_title: "Cookies on this website",
-        cookie_text: "We use cookies to measure how the website is used (statistics) and to measure and improve our ads (marketing). We only set them with your consent. Necessary storage, such as your language choice, is always used.",
+        cookie_title: "Help us improve the website and our ads",
+        cookie_text: "Statistics show us which pages are useful, so we can improve the website. Marketing cookies let us measure whether our ads reach the right people. We only do this with your consent, and you can change your choice at any time via 'Cookie settings' at the bottom of the page. Necessary storage, such as your language choice, is always used.",
         cookie_accept: "Accept all",
         cookie_reject: "Reject all",
         cookie_settings: "Settings",
@@ -592,9 +592,9 @@ const translations = {
         cookie_necessary_desc: "Needed for the website to work, such as your language choice and the forms.",
         cookie_always: "Always on",
         cookie_statistics: "Statistics",
-        cookie_statistics_desc: "Figures on how visitors use the website (Google Analytics).",
+        cookie_statistics_desc: "Helps us see which pages visitors view and where they get stuck, so we can improve the website (Google Analytics and Contentsquare).",
         cookie_marketing: "Marketing",
-        cookie_marketing_desc: "To measure and tailor our ads, for example through the Meta pixel (Facebook and Instagram).",
+        cookie_marketing_desc: "Helps us measure whether our Facebook and Instagram ads reach the right people, and tailor them accordingly (Meta pixel).",
         cookie_settings_link: "Cookie settings"
     }
 };
@@ -859,34 +859,66 @@ function initUTMFields() {
     const params = new URLSearchParams(window.location.search);
     const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign'];
 
-    const utms = {};
+    const UTM_STORE_KEY = 'bb-utms';
+
+    // Two ways to keep the UTMs while the visitor browses:
+    // 1. Always: they are appended to internal links (no storage, no consent needed).
+    // 2. Only after the visitor accepted statistics or marketing cookies: they are
+    //    also kept in sessionStorage. Without that consent nothing is stored.
+    const hasStorageConsent = () => {
+        const c = readConsent();
+        return !!(c && c.ts && Date.now() - c.ts <= 182 * 864e5 && (c.statistics || c.marketing));
+    };
+
+    const fromUrl = {};
     utmKeys.forEach(key => {
-        const fromUrl = params.get(key);
-        if (fromUrl) {
-            utms[key] = fromUrl;
+        const value = params.get(key);
+        if (value) fromUrl[key] = value;
+    });
+
+    // Current UTMs: the URL wins, stored values (consent only) fill the gaps.
+    const currentUtms = () => {
+        let stored = {};
+        if (hasStorageConsent()) {
+            try { stored = JSON.parse(sessionStorage.getItem(UTM_STORE_KEY)) || {}; } catch (e) { stored = {}; }
         }
-    });
+        return Object.assign({}, stored, fromUrl);
+    };
 
-    // Persist whatever we found so it survives a later page reload
-    // (e.g. the visitor lands via a campaign link but only fills in
-    // the form after browsing around for a while).
-    if (Object.keys(utms).length) {
-        sessionStorage.setItem('bb-utms', JSON.stringify(utms));
-    }
+    const sync = () => {
+        try {
+            if (!hasStorageConsent()) {
+                sessionStorage.removeItem(UTM_STORE_KEY);
+            } else if (Object.keys(fromUrl).length) {
+                sessionStorage.setItem(UTM_STORE_KEY, JSON.stringify(Object.assign({}, JSON.parse(sessionStorage.getItem(UTM_STORE_KEY)) || {}, fromUrl)));
+            }
+        } catch (e) { /* storage blocked: the links still carry the UTMs */ }
 
-    let stored = {};
-    try {
-        stored = JSON.parse(sessionStorage.getItem('bb-utms')) || {};
-    } catch (e) {
-        stored = {};
-    }
-
-    utmKeys.forEach(key => {
-        const value = stored[key] || '';
-        document.querySelectorAll(`input.utm-field[name="${key}"]`).forEach(input => {
-            input.value = value;
+        const utms = currentUtms();
+        utmKeys.forEach(key => {
+            document.querySelectorAll(`input.utm-field[name="${key}"]`).forEach(input => {
+                input.value = utms[key] || '';
+            });
         });
-    });
+    };
+    window.bbSyncUtms = sync; // called by applyConsent when the visitor changes their choice
+    sync();
+
+    // Carry the UTMs over to the next internal page, at click time.
+    document.addEventListener('click', e => {
+        const utms = currentUtms();
+        if (!Object.keys(utms).length) return;
+        const link = e.target.closest && e.target.closest('a[href]');
+        if (!link || link.target === '_blank') return;
+        let url;
+        try { url = new URL(link.getAttribute('href'), window.location.href); } catch (err) { return; }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.hash && !url.search) return; // in-page anchor
+        utmKeys.forEach(key => {
+            if (utms[key] && !url.searchParams.has(key)) url.searchParams.set(key, utms[key]);
+        });
+        link.href = url.pathname + url.search + url.hash;
+    }, true);
 }
 
 // FLOATING CONTACT POPUP
@@ -966,6 +998,7 @@ function applyConsent(choice) {
     const previous = readConsent();
     const consent = { statistics: !!choice.statistics, marketing: !!choice.marketing, ts: Date.now() };
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); } catch (e) { /* private mode */ }
+    if (window.bbSyncUtms) window.bbSyncUtms(); // store (or clear) the UTMs to match the new choice
 
     gtag('consent', 'update', {
         analytics_storage: consent.statistics ? 'granted' : 'denied',

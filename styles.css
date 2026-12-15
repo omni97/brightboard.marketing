@@ -2813,3 +2813,8 @@ footer::before {
         object-position: 100% 50%;
     }
 }
+
+.team-tiles-intro {
+    max-width: 680px;
+    margin: 32px auto 0;
+}

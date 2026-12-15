@@ -2672,3 +2672,144 @@ footer::before {
         animation: none;
     }
 }
+
+/* HOMEPAGE: four photo tiles (three clubs and the Red Devils), logo in the middle */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.team-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.team-tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #14110f;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    isolation: isolate;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.team-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.4);
+    transition: background-color 0.4s ease;
+}
+
+.team-tile-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.team-tile-photo-westerlo {
+    object-position: 55% 50%;
+}
+
+.team-tile-photo-lommel {
+    object-position: 50% 78%;
+}
+
+.team-tile-logo {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 52%;
+    height: 44%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.team-tile:focus-visible {
+    outline: 2px solid #ff8c00;
+    outline-offset: 4px;
+}
+
+@media (hover: hover) {
+    .team-tile:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 140, 0, 0.6);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .team-tile:hover .team-tile-photo {
+        transform: scale(1.08);
+    }
+
+    .team-tile:hover .team-tile-logo {
+        transform: translate(-50%, -54%) scale(1.07);
+    }
+
+    .team-tile:hover::after {
+        background: rgba(10, 10, 10, 0.2);
+    }
+}
+
+@media (max-width: 700px) {
+    .team-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .team-tile {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+@media (max-width: 440px) {
+    .team-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team-tile {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-tile,
+    .team-tile-photo,
+    .team-tile-logo {
+        transition: none;
+    }
+}
+
+/* Red Devils tile: VBR frame, cropped so the broadcast scoreboard and channel logo stay out of view */
+.team-tile-photo-vbr {
+    top: -26%;
+    height: 126%;
+    object-position: 50% 100%;
+}
+
+/* Westerlo tile: focus on the right half of the photo, away from the TV scoreboard */
+.team-tile-photo-westerlo {
+    object-position: 78% 50%;
+}
+
+@media (max-width: 700px) {
+    .team-tile-photo-westerlo {
+        object-position: 100% 50%;
+    }
+}

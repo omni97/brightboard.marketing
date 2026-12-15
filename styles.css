@@ -2814,7 +2814,19 @@ footer::before {
     }
 }
 
-.team-tiles-intro {
+.info-section .team-tiles-intro {
     max-width: 680px;
-    margin: 0 auto 32px;
+    margin: 0 auto 40px;
+}
+
+/* Even rhythm on phones: 40px between hero, intro text, tiles and FAQ heading */
+@media (max-width: 768px) {
+    #page-home .hero {
+        min-height: 0;
+        padding-bottom: 40px;
+    }
+
+    #page-home .info-section {
+        padding-top: 0;
+    }
 }

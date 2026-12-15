@@ -2816,5 +2816,5 @@ footer::before {
 
 .team-tiles-intro {
     max-width: 680px;
-    margin: 32px auto 0;
+    margin: 0 auto 32px;
 }

@@ -162,21 +162,28 @@
 
     <!-- HOME PAGE -->
     <div id="page-home">
-        <div class="hero">
-            <div class="container">
-                <a href="/fr/" class="hero-logo">
-                    <img src="/BB WIT.png" alt="BrightBoard Logo">
-                </a>
-                <h1 data-i18n="home_h1">LA PUBLICITÉ DANS LE FOOTBALL BELGE</h1>
-                <p data-i18n="home_sub">Choisissez votre partenariat football : panneaux LED dans les clubs de Pro League ou publicité virtuelle (VBR) pendant les matchs à l'extérieur des Diables Rouges.</p>
-                <div class="cta-buttons">
-                    <a href="/fr/proleague" class="btn btn-primary"><span style="display: inline-block; transform: translateY(3px);" data-i18n="home_cta_proleague">Partenariats Pro League</span></a>
-                    <a href="/fr/diables-rouges" class="btn btn-secondary" data-i18n="home_cta_reddevils">Partenariats VBR Diables Rouges</a>
+        <div class="hero hero-home">
+            <div class="hero-card">
+                <picture>
+                    <img class="hero-card-photo" src="/club-fotos/westerlo-hero.webp" alt="" width="2000" height="1333" fetchpriority="high" decoding="async">
+                </picture>
+                <div class="hero-card-content">
+                    <h1 data-i18n-html="home_h1">La publicité dans le <span class="hero-highlight">football belge</span></h1>
+                    <p class="hero-sub" data-i18n="home_sub">Choisissez votre partenariat football : panneaux LED dans les clubs de Pro League ou publicité virtuelle (VBR) pendant les matchs à l'extérieur des Diables Rouges.</p>
+                    <div class="hero-ctas">
+                        <a href="/fr/proleague" class="hero-btn hero-btn-primary" data-i18n="home_cta_proleague">Partenariats Pro League</a>
+                        <a href="/fr/diables-rouges" class="hero-btn hero-btn-ghost" data-i18n="home_cta_reddevils">Partenariats VBR Diables Rouges</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li data-i18n="home_point_1">Au stade et à la télévision</li>
+                        <li data-i18n="home_point_2">À la minute, par match ou par saison</li>
+                        <li data-i18n="home_point_3">Animation sur mesure</li>
+                    </ul>
                 </div>
             </div>
         </div>
 
-        <div class="section info-section">
+        <div class="section info-section" id="home-intro">
             <div class="info-inner">
                 <p class="team-tiles-intro" data-i18n="home_tiles_p">Où voulez-vous être vu ? Avec les panneaux LED, vous touchez les supporters au stade et les téléspectateurs à la maison ; avec le VBR, le public belge pendant les matchs à l'extérieur des Diables Rouges. Les panneaux LED se réservent à la minute, par match ou par saison. Pas encore d'animation ? BrightBoard la crée volontiers pour vous.</p>
 

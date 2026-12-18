@@ -171,21 +171,28 @@
 
     <!-- HOME PAGE -->
     <div id="page-home">
-        <div class="hero">
-            <div class="container">
-                <a href="/home" class="hero-logo">
-                    <img src="/BB WIT.png" alt="BrightBoard Logo">
-                </a>
-                <h1 data-i18n="home_h1">ADVERTEREN IN HET BELGISCHE VOETBAL</h1>
-                <p data-i18n="home_sub">Kies je voetbalpartnership: LED-boarding bij Pro League-clubs of virtuele reclame (VBR) tijdens de uitwedstrijden van de Rode Duivels.</p>
-                <div class="cta-buttons">
-                    <a href="/proleague" class="btn btn-primary"><span style="display: inline-block; transform: translateY(3px);" data-i18n="home_cta_proleague">Pro League partnerships</span></a>
-                    <a href="/rode-duivels" class="btn btn-secondary" data-i18n="home_cta_reddevils">Rode Duivels VBR partnerships</a>
+        <div class="hero hero-home">
+            <div class="hero-card">
+                <picture>
+                    <img class="hero-card-photo" src="/club-fotos/westerlo-hero.webp" alt="" width="2000" height="1333" fetchpriority="high" decoding="async">
+                </picture>
+                <div class="hero-card-content">
+                    <h1 data-i18n-html="home_h1">Adverteren in het <span class="hero-highlight">Belgische voetbal</span></h1>
+                    <p class="hero-sub" data-i18n="home_sub">Kies je voetbalpartnership: LED-boarding bij Pro League-clubs of virtuele reclame (VBR) tijdens de uitwedstrijden van de Rode Duivels.</p>
+                    <div class="hero-ctas">
+                        <a href="/proleague" class="hero-btn hero-btn-primary" data-i18n="home_cta_proleague">Pro League partnerships</a>
+                        <a href="/rode-duivels" class="hero-btn hero-btn-ghost" data-i18n="home_cta_reddevils">Rode Duivels VBR partnerships</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li data-i18n="home_point_1">In het stadion én op tv</li>
+                        <li data-i18n="home_point_2">Per minuut, wedstrijd of seizoen</li>
+                        <li data-i18n="home_point_3">Animatie op maat</li>
+                    </ul>
                 </div>
             </div>
         </div>
 
-        <div class="section info-section">
+        <div class="section info-section" id="home-intro">
             <div class="info-inner">
                 <p class="team-tiles-intro" data-i18n="home_tiles_p">Waar wil je gezien worden? Met LED-boarding sta je bij de supporters in het stadion en de kijkers thuis; met VBR bij het Belgische tv-publiek tijdens de uitwedstrijden van de Rode Duivels. LED-boarding boek je per minuut, per wedstrijd of per seizoen. Nog geen animatie? Dan maakt BrightBoard die graag voor je.</p>
 

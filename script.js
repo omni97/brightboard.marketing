@@ -4,10 +4,13 @@ const translations = {
         nav_home: 'Home',
         nav_proleague: 'Pro League',
         nav_reddevils: "Rode Duivels",
-        home_h1: "ADVERTEREN IN HET BELGISCHE VOETBAL",
+        home_h1: 'Adverteren in het <span class="hero-highlight">Belgische voetbal</span>',
         home_sub: "Kies je voetbalpartnership: LED-boarding bij Pro League-clubs of virtuele reclame (VBR) tijdens de uitwedstrijden van de Rode Duivels.",
         home_cta_proleague: 'Pro League partnerships',
         home_cta_reddevils: "Rode Duivels VBR partnerships",
+        home_point_1: 'In het stadion én op tv',
+        home_point_2: 'Per minuut, wedstrijd of seizoen',
+        home_point_3: 'Animatie op maat',
         home_tiles_p: "Waar wil je gezien worden? Met LED-boarding sta je bij de supporters in het stadion en de kijkers thuis; met VBR bij het Belgische tv-publiek tijdens de uitwedstrijden van de Rode Duivels. LED-boarding boek je per minuut, per wedstrijd of per seizoen. Nog geen animatie? Dan maakt BrightBoard die graag voor je.",
         pl_h1: "Adverteren op LED-boarding bij Pro League-clubs",
         pl_cta_offer: 'Bekijk ons aanbod',
@@ -24,19 +27,6 @@ const translations = {
         rd_p_vbr: "Met VBR (Virtual Boarding Replacement) breng je jouw merk bij de Belgische fans van de Rode Duivels tijdens hun uitwedstrijden. De advertenties van partners worden in de uitzending specifiek aan het Belgische publiek getoond, zonder kwaliteitsverlies.",
         rd_title_overlay: 'Verhoog zichtbaarheid met<br class="title-break"> virtuele overlay',
         rd_p_overlay: 'Virtuele overlaytechnologie laat je toe om de content op LED-boarding dynamisch aan te passen aan verschillende doelgroepen, momenten en platformen. Door virtuele advertenties te integreren in de live-uitzending, kun je jouw boodschap lokaliseren en personaliseren — zonder de beleving in het stadion te veranderen.',
-        rd_h3_fixtures: "Aankomende uitwedstrijden van de Rode Duivels",
-        fx_it_match: 'Italië vs België',
-        fx_it_meta: 'Italië · 25 september 2026 · 20:45 CET',
-        fx_fr_match: 'Frankrijk vs België',
-        fx_fr_meta: 'Frankrijk · 5 oktober 2026 · 20:45 CET',
-        fx_tr_match: 'Turkije vs België',
-        fx_tr_meta: 'Turkije · 12 november 2026 · 18:00 CET',
-        cd_days: 'dagen',
-        cd_hrs: 'uur',
-        cd_min: 'min',
-        cd_sec: 'sec',
-        match_won: 'GEWONNEN',
-        match_lost: 'VERLOREN',
         rd_partner_cta: "Laten we samenwerken!",
         rd_h2_gettouch: 'Neem contact op',
         form_firstname: 'Voornaam',
@@ -202,10 +192,13 @@ const translations = {
         nav_home: 'Accueil',
         nav_proleague: 'Pro League',
         nav_reddevils: "Diables Rouges",
-        home_h1: "LA PUBLICITÉ DANS LE FOOTBALL BELGE",
+        home_h1: 'La publicité dans le <span class="hero-highlight">football belge</span>',
         home_sub: "Choisissez votre partenariat football : panneaux LED dans les clubs de Pro League ou publicité virtuelle (VBR) pendant les matchs à l'extérieur des Diables Rouges.",
         home_cta_proleague: 'Partenariats Pro League',
         home_cta_reddevils: "Partenariats VBR Diables Rouges",
+        home_point_1: 'Au stade et à la télévision',
+        home_point_2: 'À la minute, par match ou par saison',
+        home_point_3: 'Animation sur mesure',
         home_tiles_p: "Où voulez-vous être vu ? Avec les panneaux LED, vous touchez les supporters au stade et les téléspectateurs à la maison ; avec le VBR, le public belge pendant les matchs à l'extérieur des Diables Rouges. Les panneaux LED se réservent à la minute, par match ou par saison. Pas encore d'animation ? BrightBoard la crée volontiers pour vous.",
         pl_h1: "Publicité sur panneaux LED dans les clubs de Pro League",
         pl_cta_offer: 'Découvrez notre offre',
@@ -222,19 +215,6 @@ const translations = {
         rd_p_vbr: "Avec le VBR (Virtual Boarding Replacement), vous présentez votre marque aux fans belges des Diables Rouges pendant leurs matchs à l'extérieur. Les publicités des partenaires sont diffusées spécifiquement pour le public belge, sans aucune perte de qualité.",
         rd_title_overlay: 'Améliorez la visibilité avec<br class="title-break"> l\'overlay virtuel',
         rd_p_overlay: "La technologie d'overlay virtuel vous permet d'adapter dynamiquement le contenu affiché sur les panneaux LED à différents publics, moments et plateformes. En intégrant des publicités virtuelles dans le flux de diffusion en direct, vous pouvez localiser et personnaliser votre message — sans modifier l'expérience dans le stade.",
-        rd_h3_fixtures: "Prochains matchs à l'extérieur des Diables Rouges",
-        fx_it_match: 'Italie vs Belgique',
-        fx_it_meta: 'Italie · 25 septembre 2026 · 20h45 CET',
-        fx_fr_match: 'France vs Belgique',
-        fx_fr_meta: 'France · 5 octobre 2026 · 20h45 CET',
-        fx_tr_match: 'Turquie vs Belgique',
-        fx_tr_meta: 'Turquie · 12 novembre 2026 · 18h00 CET',
-        cd_days: 'jours',
-        cd_hrs: 'h',
-        cd_min: 'min',
-        cd_sec: 'sec',
-        match_won: 'REMPORTÉ',
-        match_lost: 'PERDU',
         rd_partner_cta: 'Devenons partenaires !',
         rd_h2_gettouch: 'Contactez-nous',
         form_firstname: 'Prénom',
@@ -400,10 +380,13 @@ const translations = {
         nav_home: 'Home',
         nav_proleague: 'Pro League',
         nav_reddevils: 'Red Devils',
-        home_h1: "ADVERTISING IN BELGIAN FOOTBALL",
+        home_h1: 'Advertising in <span class="hero-highlight">Belgian football</span>',
         home_sub: "Choose your football partnership: LED boarding at Pro League clubs or virtual advertising (VBR) during the Belgian Red Devils' away matches.",
         home_cta_proleague: 'Pro League partnerships',
         home_cta_reddevils: 'Red Devils VBR partnerships',
+        home_point_1: 'In the stadium and on TV',
+        home_point_2: 'Per minute, match or season',
+        home_point_3: 'Custom animation',
         home_tiles_p: "Where do you want to be seen? With LED boarding you reach supporters in the stadium and viewers at home; with VBR you reach the Belgian TV audience during the Red Devils' away matches. LED boarding is booked per minute, per match or per season. No animation yet? BrightBoard will gladly create one for you.",
         pl_h1: "LED boarding advertising at Pro League clubs",
         pl_cta_offer: 'View our offer',
@@ -420,19 +403,6 @@ const translations = {
         rd_p_vbr: "With VBR (Virtual Boarding Replacement), you bring your brand to the Red Devils' Belgian fans during their away matches. Partners' ads are shown specifically to the Belgian audience in the broadcast, without any loss of quality.",
         rd_title_overlay: 'Enhance visibility with<br class="title-break"> virtual overlay',
         rd_p_overlay: "Virtual overlay technology allows you to dynamically adapt the content shown on LED boarding to different audiences, moments, and platforms. By integrating virtual ads into the live broadcast feed, you can localize and personalize your messaging — without altering the in-stadium experience.",
-        rd_h3_fixtures: 'Upcoming Red Devils Away Fixtures',
-        fx_it_match: 'Italy vs Belgium',
-        fx_it_meta: 'Italy · 25 September 2026 · 20:45 CET',
-        fx_fr_match: 'France vs Belgium',
-        fx_fr_meta: 'France · 5 October 2026 · 20:45 CET',
-        fx_tr_match: 'Türkiye vs Belgium',
-        fx_tr_meta: 'Türkiye · 12 November 2026 · 18:00 CET',
-        cd_days: 'days',
-        cd_hrs: 'hrs',
-        cd_min: 'min',
-        cd_sec: 'sec',
-        match_won: 'WON',
-        match_lost: 'LOST',
         rd_partner_cta: "Let's partner up!",
         rd_h2_gettouch: 'Get in Touch',
         form_firstname: 'First name',
@@ -803,52 +773,6 @@ function initSlider() {
 
     // Kick off the automatic sweep
     autoRAF = requestAnimationFrame(autoStep);
-}
-
-// FIXTURE COUNTDOWNS
-function initFixtureCountdowns() {
-    const cards = document.querySelectorAll('.fixture-card');
-    if (!cards.length) return;
-
-    function pad(n) {
-        return String(n).padStart(2, '0');
-    }
-
-    function tick() {
-        const now = Date.now();
-
-        cards.forEach(card => {
-            // Skip fixture cards that are already played (have fixture-card--played class)
-            if (card.classList.contains('fixture-card--played')) {
-                return;
-            }
-
-            const kickoff = new Date(card.dataset.kickoff).getTime();
-            const diff = kickoff - now;
-
-            if (diff <= 0) {
-                card.classList.add('is-live');
-                card.querySelector('.cd-days').textContent = '00';
-                card.querySelector('.cd-hours').textContent = '00';
-                card.querySelector('.cd-mins').textContent = '00';
-                card.querySelector('.cd-secs').textContent = '00';
-                return;
-            }
-
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / (1000 * 60)) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-
-            card.querySelector('.cd-days').textContent = pad(days);
-            card.querySelector('.cd-hours').textContent = pad(hours);
-            card.querySelector('.cd-mins').textContent = pad(mins);
-            card.querySelector('.cd-secs').textContent = pad(secs);
-        });
-    }
-
-    tick();
-    setInterval(tick, 1000);
 }
 
 // UTM TRACKING
@@ -1717,7 +1641,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initCookieBanner();
     initUTMFields();
     initSlider();
-    initFixtureCountdowns();
     initContactPhotoReveal();
     initRiPopup();
     initBrochureModalTimer();
